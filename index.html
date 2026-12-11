@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madushika &amp; Dulan | Wedding Invitation</title>
+  <meta name="description" content="You are warmly invited to celebrate the wedding of Madushika and Dulan.">
+  <meta name="theme-color" content="#5B0F10">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Madushika &amp; Dulan | Wedding Invitation">
+  <meta property="og:description" content="Join us as we begin our forever.">
+  <meta property="og:image" content="assets/images/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/icons/favicon.png" type="image/png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="locked">
+
+  <!-- Loading screen -->
+  <div id="loader" aria-label="Loading"><span class="loader-heart"><i class="fa-solid fa-heart"></i></span></div>
+
+  <div id="progress" aria-hidden="true"></div>
+  <div id="particles" aria-hidden="true"></div>
+
+  <!-- 1. Welcome screen -->
+  <section id="welcome" class="welcome">
+    <div class="welcome-inner">
+      <p class="small-caps">You are invited</p>
+      <div class="env-wrap">
+        <div class="envelope">
+          <div class="env-back"></div>
+          <div class="letter">
+            <p class="small-caps">The wedding of</p>
+            <h1 class="script">Madushika &amp; Dulan</h1>
+            <p class="dear">Dear <strong id="guestName">Our Lovely Guest</strong></p>
+            <p class="muted">request the pleasure of your company</p>
+          </div>
+          <div class="env-front"></div>
+          <div class="flap"></div>
+          <button id="openBtn" class="seal" aria-label="Open invitation"><i class="fa-solid fa-heart"></i></button>
+        </div>
+      </div>
+      <p class="hint">Tap the seal to open your invitation</p>
+    </div>
+  </section>
+
+  <!-- Navigation -->
+  <header class="nav" id="nav">
+    <a href="#home" class="nav-logo script">M &amp; D</a>
+    <button id="menuBtn" class="menu-btn" aria-label="Toggle menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+    <nav id="menu" class="menu">
+      <a href="#home">Home</a><a href="#couple">Couple</a><a href="#story">Story</a>
+      <a href="#event">Event</a><a href="#gallery">Gallery</a><a href="#rsvp">RSVP</a>
+    </nav>
+  </header>
+
+  <!-- Music toggle -->
+  <button id="musicBtn" class="float-btn music" aria-label="Toggle music"><i class="fa-solid fa-music"></i></button>
+  <audio id="bgm" loop preload="none"><source src="music/Marudaani - Rendition Song _ T.mp3" type="audio/mpeg"></audio>
+
+  <main>
+    <!-- 2. Hero -->
+    <section id="home" class="hero">
+      <div class="hero-card glass" data-aos="zoom-in" data-aos-duration="1200">
+        <p class="small-caps">Wedding Invitation</p>
+        <h2 class="script names">Madushika</h2>
+        <span class="amp script">&amp;</span>
+        <h2 class="script names">Dulan</h2>
+        <p class="hero-date">Saturday, 20 June 2027</p>
+      </div>
+      <a href="#countdown" class="scroll-ind" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- Reveal -->
+    <section id="reveal" class="section reveal">
+      <h2 class="title" data-aos="fade-up">A Little Secret</h2>
+      <div class="reveal-card" id="revealCard" data-aos="zoom-in">
+        <button class="reveal-cover" id="revealBtn" type="button">
+          <span class="ring"><i class="fa-regular fa-gem"></i></span>
+          <span>Tap to reveal our happy news</span>
+        </button>
+        <div class="reveal-inside">
+          <p class="small-caps">Together with our families</p>
+          <h2 class="script">We're getting married!</h2>
+          <div class="reveal-row">
+            <div><b>20</b><span>June</span></div><i class="sep"></i>
+            <div><b>2027</b><span>Saturday</span></div><i class="sep"></i>
+            <div><b>9:30</b><span>Morning</span></div>
+          </div>
+          <p>Madushika &amp; Dulan<br>Colombo, Sri Lanka</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Countdown -->
+    <section id="countdown" class="section">
+      <h2 class="title" data-aos="fade-up">Counting down to our day</h2>
+      <div class="count-grid" id="countdownGrid" data-aos="fade-up">
+        <div class="count glass"><b id="cd-days">00</b><span>Days</span></div>
+        <div class="count glass"><b id="cd-hours">00</b><span>Hours</span></div>
+        <div class="count glass"><b id="cd-mins">00</b><span>Minutes</span></div>
+        <div class="count glass"><b id="cd-secs">00</b><span>Seconds</span></div>
+      </div>
+    </section>
+
+    <!-- 4. Couple -->
+    <section id="couple" class="section">
+      <h2 class="title" data-aos="fade-up">Bride &amp; Groom</h2>
+      <div class="grid-2">
+        <article class="person glass" data-aos="fade-right">
+          <img src="images/1.jpg" alt="Madushika, the bride" loading="lazy">
+          <h3 class="script">Madushika</h3>
+          <p>Warm-hearted and endlessly kind, she turns every ordinary day into something worth remembering.</p>
+        </article>
+        <article class="person glass" data-aos="fade-left">
+          <img src="images/2.jpg" alt="Dulan, the groom" loading="lazy">
+          <h3 class="script">Dulan</h3>
+          <p>Steady, funny and quietly devoted, he found his home in her laugh the day they met.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Love story -->
+    <section id="story" class="section">
+      <h2 class="title" data-aos="fade-up">Our Love Story</h2>
+      <ol class="timeline">
+        <li data-aos="fade-right"><time>2019</time><h3>We met</h3><p>A chance introduction through friends turned into hours of conversation.</p></li>
+        <li data-aos="fade-left"><time>2021</time><h3>First "I love you"</h3><p>Under a quiet evening sky, we both said it at the same time.</p></li>
+        <li data-aos="fade-right"><time>2025</time><h3>The proposal</h3><p>One question, one ring, and the easiest "yes" of her life.</p></li>
+        <li data-aos="fade-left"><time>2027</time><h3>Forever begins</h3><p>Surrounded by the people we love, we say "I do".</p></li>
+      </ol>
+    </section>
+
+    <!-- 6. Event details -->
+    <section id="event" class="section">
+      <h2 class="title" data-aos="fade-up">Wedding Details</h2>
+      <div class="grid-3">
+        <div class="card glass" data-aos="fade-up"><i class="fa-regular fa-calendar-check"></i><h3>Date</h3><p>Saturday<br>20 June 2027</p></div>
+        <div class="card glass" data-aos="fade-up" data-aos-delay="100"><i class="fa-regular fa-clock"></i><h3>Time</h3><p>Poruwa ceremony 9:30 AM<br>Reception 6:30 PM</p></div>
+        <div class="card glass" data-aos="fade-up" data-aos-delay="200"><i class="fa-solid fa-location-dot"></i><h3>Venue</h3><p>Grand Ballroom<br>Colombo, Sri Lanka</p></div>
+      </div>
+    </section>
+
+    <!-- 7. Gallery -->
+    <section id="gallery" class="section">
+      <h2 class="title" data-aos="fade-up">Our Moments</h2>
+      <div class="gallery-wrap">
+      <button id="gPrev" class="g-arrow prev" aria-label="Scroll left"><i class="fa-solid fa-chevron-left"></i></button>
+      <div class="gallery" id="gallery-grid">
+        <button class="shot"><img src="images/2.jpg" alt="Couple portrait 1" loading="lazy"></button>
+        <button class="shot"><img src="images/3.jpg" alt="Couple portrait 2" loading="lazy"></button>
+        <button class="shot"><img src="images/1.jpg.jpg" alt="Couple portrait 3" loading="lazy"></button>
+        <button class="shot"><img src="images/2.jpg" alt="Couple portrait 4" loading="lazy"></button>
+        <button class="shot"><img src="images/3.jpg" alt="Couple portrait 5" loading="lazy"></button>
+        <button class="shot"><img src="images/4.jpg" alt="Couple portrait 6" loading="lazy"></button>
+      </div>
+      <button id="gNext" class="g-arrow next" aria-label="Scroll right"><i class="fa-solid fa-chevron-right"></i></button>
+      </div>
+    </section>
+
+    <!-- 8. Map -->
+    <section id="map" class="section">
+      <h2 class="title" data-aos="fade-up">Find Us</h2>
+      <div class="map glass" data-aos="fade-up">
+        <iframe title="Venue map" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          src="https://www.google.com/maps?q=Colombo,Sri+Lanka&amp;output=embed"></iframe>
+      </div>
+      <p class="center"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;destination=Colombo,Sri+Lanka"><i class="fa-solid fa-diamond-turn-right"></i> Get Directions</a></p>
+    </section>
+
+    <!-- 9. RSVP -->
+    <section id="rsvp" class="section">
+      <h2 class="title" data-aos="fade-up">RSVP</h2>
+      <form id="rsvpForm" class="form glass" novalidate data-aos="fade-up">
+        <label>Full name<input type="text" id="rName" required minlength="2" autocomplete="name"><small class="err"></small></label>
+        <label>Phone<input type="tel" id="rPhone" required pattern="[0-9+\s\-]{9,15}" autocomplete="tel"><small class="err"></small></label>
+        <label>Will you attend?
+          <select id="rAttend" required>
+            <option value="">Select…</option><option>Joyfully accepts</option><option>Regretfully declines</option>
+          </select><small class="err"></small>
+        </label>
+        <label>Message<textarea id="rMsg" rows="4" placeholder="Leave your wishes for the couple"></textarea></label>
+        <button class="btn" type="submit">Send RSVP</button>
+        <p id="rsvpOk" class="ok" role="status" hidden>Thank you! Your response has been recorded.</p>
+      </form>
+    </section>
+
+    <!-- 11. Thank you -->
+    <section id="thanks" class="section thanks">
+      <div class="heart" aria-hidden="true"><i class="fa-solid fa-heart"></i></div>
+      <h2 class="script" data-aos="fade-up">Thank You</h2>
+      <p data-aos="fade-up">Your love and blessings mean the world to us. We can't wait to celebrate with you.</p>
+      <p class="script sign" data-aos="fade-up">Madushika &amp; Dulan</p>
+    </section>
+  </main>
+
+  <footer class="footer"><p>Made with love · 2027</p></footer>
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+    <button id="lbClose" class="lb-btn close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+    <button id="lbPrev" class="lb-btn prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+    <img id="lbImg" alt="">
+    <button id="lbNext" class="lb-btn next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <button id="toTop" class="float-btn top" aria-label="Back to top"><i class="fa-solid fa-arrow-up"></i></button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
