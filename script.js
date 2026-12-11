@@ -155,22 +155,20 @@ const entry = {
   message: $('rMsg').value
 };
 
-
 fetch("https://script.google.com/macros/s/AKfycbx_GsDJl6v1J2P-GcB_PSEMsHS6Lpg22CrOlPeksh1Tij73NhrOsWKB5FAeTP05VgmE/exec", {
   method: "POST",
-  body: JSON.stringify(entry),
   headers: {
     "Content-Type": "application/json"
   },
-  mode: "no-cors"
+  body: JSON.stringify(entry)
 })
-.then(() => {
-  form.reset();
-  $('rsvpOk').hidden = false;
+.then(response => response.json())
+.then(data => {
+    console.log(data);
+    form.reset();
+    $('rsvpOk').hidden = false;
 })
-.catch(err => {
-  console.log(err);
-});
+.catch(error => console.error(error));
   });
 
   // ---------- Gallery arrows ----------
