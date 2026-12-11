@@ -171,6 +171,7 @@ fetch("https://script.google.com/macros/s/AKfycbx_GsDJl6v1J2P-GcB_PSEMsHS6Lpg22C
 .catch(err => {
   console.log(err);
 });
+  });
 
   // ---------- Gallery arrows ----------
   const gal = $('gallery-grid');
