@@ -143,12 +143,34 @@
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     if (!rules.map(check).every(Boolean)) return;
+
+
     // Connect to your backend here (e.g. Formspree, Google Apps Script).
-    const entry = { name: $('rName').value, phone: $('rPhone').value, attend: $('rAttend').value, message: $('rMsg').value };
-    console.info('RSVP submitted:', entry);
-    form.reset();
-    $('rsvpOk').hidden = false;
-  });
+
+
+const entry = {
+  name: $('rName').value,
+  phone: $('rPhone').value,
+  attend: $('rAttend').value,
+  message: $('rMsg').value
+};
+
+
+fetch("https://script.google.com/macros/s/AKfycbx_GsDJl6v1J2P-GcB_PSEMsHS6Lpg22CrOlPeksh1Tij73NhrOsWKB5FAeTP05VgmE/exec", {
+  method: "POST",
+  body: JSON.stringify(entry),
+  headers: {
+    "Content-Type": "application/json"
+  },
+  mode: "no-cors"
+})
+.then(() => {
+  form.reset();
+  $('rsvpOk').hidden = false;
+})
+.catch(err => {
+  console.log(err);
+});
 
   // ---------- Gallery arrows ----------
   const gal = $('gallery-grid');
