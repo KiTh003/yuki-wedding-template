@@ -6,6 +6,8 @@
 
   // ---------- Configuration ----------
   const WEDDING_DATE = new Date('2027-06-20T09:30:00+05:30'); // Edit to your date
+  // Paste your Google Apps Script Web App URL here (see README steps in chat).
+  const RSVP_ENDPOINT = 'https://script.google.com/macros/s/AKfycbyn7pZadxb7A6SGnkL8CCJ6Ut_FTElG4t1Y_iOEjiSWfwXGx59awTW37UV721Wd8vn_-Q/exec';
   const $ = (id) => document.getElementById(id);
 
   // ---------- Guest name from URL (?prefix=Mr.&name=John%20Doe) ----------
@@ -19,7 +21,6 @@
     setTimeout(() => $('loader').classList.add('done'), 700);
     if (window.AOS) AOS.init({ duration: 900, once: true, offset: 70 });
   });
-  
 
   // ---------- Music ----------
   const bgm = $('bgm'), musicBtn = $('musicBtn');
@@ -43,17 +44,6 @@
       if (window.AOS) setTimeout(AOS.refresh, 1200);
     }, 3400);
   });
-
-  // ---------- Mobile menu ----------
-  const menu = $('menu'), menuBtn = $('menuBtn');
-  menuBtn.addEventListener('click', () => {
-    const open = menu.classList.toggle('show');
-    menuBtn.setAttribute('aria-expanded', open);
-  });
-  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => {
-    menu.classList.remove('show');
-    menuBtn.setAttribute('aria-expanded', 'false');
-  }));
 
   // ---------- Scroll progress + back to top ----------
   const progress = $('progress'), toTop = $('toTop');
@@ -140,35 +130,32 @@
     return ok;
   };
   rules.forEach((r) => $(r[0]).addEventListener('input', () => check(r)));
-  form.addEventListener('submit', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
     if (!rules.map(check).every(Boolean)) return;
-
-
-    // Connect to your backend here (e.g. Formspree, Google Apps Script).
-
-
-const entry = {
-  name: $('rName').value,
-  phone: $('rPhone').value,
-  attend: $('rAttend').value,
-  message: $('rMsg').value
-};
-
-fetch("https://script.google.com/macros/s/AKfycbx_GsDJl6v1J2P-GcB_PSEMsHS6Lpg22CrOlPeksh1Tij73NhrOsWKB5FAeTP05VgmE/exec", {
-  method: "POST",
-  headers: {
-    "Content-Type": "application/json"
-  },
-  body: JSON.stringify(entry)
-})
-.then(response => response.json())
-.then(data => {
-    console.log(data);
-    form.reset();
-    $('rsvpOk').hidden = false;
-})
-.catch(error => console.error(error));
+    const btn = form.querySelector('button[type="submit"]');
+    const ok = $('rsvpOk');
+    const data = new URLSearchParams({
+      name: $('rName').value.trim(),
+      phone: $('rPhone').value.trim(),
+      attendance: $('rAttend').value,
+      message: $('rMsg').value.trim(),
+      invitedAs: `${prefix} ${name}`.trim() // name from the invitation link
+    });
+    btn.disabled = true;
+    try {
+      if (!RSVP_ENDPOINT) throw new Error('RSVP_ENDPOINT is not set in script.js');
+      await fetch(RSVP_ENDPOINT, { method: 'POST', mode: 'no-cors', body: data });
+      form.reset();
+      ok.textContent = 'Thank you! Your response has been recorded.';
+      ok.style.color = '';
+    } catch (err) {
+      console.error(err);
+      ok.textContent = 'Sorry, we could not send your RSVP. Please try again or call us.';
+      ok.style.color = '#b3402f';
+    }
+    ok.hidden = false;
+    btn.disabled = false;
   });
 
   // ---------- Gallery arrows ----------
@@ -194,5 +181,4 @@ fetch("https://script.google.com/macros/s/AKfycbx_GsDJl6v1J2P-GcB_PSEMsHS6Lpg22C
       setTimeout(() => h.remove(), 1700);
     }
   });
-
 })();
